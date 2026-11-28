@@ -1,0 +1,1980 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TranHaShipment - Uy tín luôn dẫn đầu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.21.0/tabler-icons.min.css">
+<style>
+:root {
+  --primary: #1e3a5f;
+  --primary-light: #2d5a8a;
+  --primary-dark: #152d4a;
+  --accent: #e8a838;
+  --accent-hover: #d4952e;
+  --success: #2e7d32;
+  --warning: #f57f17;
+  --danger: #c62828;
+  --info: #0277bd;
+  --bg: #f4f6f9;
+  --card: #ffffff;
+  --text: #1a202c;
+  --text-muted: #6b7280;
+  --border: #e2e8f0;
+  --shadow: 0 2px 8px rgba(30,58,95,0.08);
+  --shadow-lg: 0 8px 24px rgba(30,58,95,0.12);
+  --radius: 10px;
+  --radius-sm: 6px;
+  --transition: 0.2s ease;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; -webkit-font-smoothing: antialiased; }
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+a { color: var(--primary); text-decoration: none; }
+a:hover { color: var(--primary-light); }
+button {
+  font-family: inherit; font-size: 1rem; font-weight: 600;
+  border: none; cursor: pointer; transition: var(--transition);
+  border-radius: var(--radius-sm); padding: 0.7rem 1.5rem;
+}
+input, select, textarea {
+  font-family: inherit; font-size: 1rem; padding: 0.7rem 1rem;
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  background: var(--card); color: var(--text); width: 100%;
+  transition: var(--transition);
+}
+input:focus, select:focus, textarea:focus {
+  outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(30,58,95,0.15);
+}
+label { display: block; font-weight: 500; margin-bottom: 0.4rem; color: var(--text); }
+.form-row { display: grid; gap: 1rem; }
+.form-row-2 { grid-template-columns: 1fr 1fr; }
+.form-row-3 { grid-template-columns: 1fr 1fr 1fr; }
+@media (max-width: 768px) { .form-row-2, .form-row-3 { grid-template-columns: 1fr; } }
+
+/* Buttons */
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--primary-light); }
+.btn-secondary { background: var(--card); color: var(--primary); border: 1px solid var(--primary); }
+.btn-secondary:hover { background: rgba(30,58,95,0.05); }
+.btn-accent { background: var(--accent); color: var(--primary-dark); }
+.btn-accent:hover { background: var(--accent-hover); }
+.btn-danger { background: var(--danger); color: #fff; }
+.btn-danger:hover { background: #b71c1c; }
+.btn-ghost { background: transparent; color: var(--text-muted); padding: 0.5rem 1rem; }
+.btn-ghost:hover { color: var(--primary); background: rgba(30,58,95,0.05); }
+.btn-sm { padding: 0.4rem 0.8rem; font-size: 0.875rem; }
+.btn-lg { padding: 0.85rem 2rem; font-size: 1.05rem; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* Layout */
+.app { display: flex; flex-direction: column; min-height: 100vh; }
+.main { flex: 1; padding: 2rem 1rem; max-width: 1200px; margin: 0 auto; width: 100%; }
+
+/* Announcement Banner */
+.announcement-banner {
+  background: linear-gradient(90deg, var(--primary) 0%, var(--primary-light) 50%, var(--primary) 100%);
+  color: #fff;
+  padding: 0.75rem 1rem;
+  overflow: hidden;
+  position: relative;
+}
+.announcement-track {
+  display: flex;
+  animation: scroll-left 30s linear infinite;
+  white-space: nowrap;
+}
+.announcement-track:hover { animation-play-state: paused; }
+@keyframes scroll-left {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+.announcement-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 2rem;
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+.announcement-item i { font-size: 1.1rem; color: var(--accent); }
+.announcement-close {
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255,255,255,0.2);
+  border: none;
+  color: #fff;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+.announcement-close:hover { background: rgba(255,255,255,0.3); }
+
+/* Header */
+.header {
+  background: var(--card); border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; z-index: 100; box-shadow: var(--shadow);
+}
+.header-inner { max-width: 1200px; margin: 0 auto; padding: 1rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.logo { display: flex; align-items: center; gap: 0.6rem; font-weight: 700; font-size: 1.25rem; color: var(--primary); text-decoration: none; }
+.logo i { font-size: 1.5rem; color: var(--accent); }
+.nav { display: flex; align-items: center; gap: 0.5rem; }
+.nav-link { padding: 0.5rem 1rem; border-radius: var(--radius-sm); color: var(--text-muted); font-weight: 500; transition: var(--transition); }
+.nav-link:hover, .nav-link.active { color: var(--primary); background: rgba(30,58,95,0.08); }
+.user-menu { display: flex; align-items: center; gap: 0.75rem; padding: 0.5rem 1rem; background: rgba(30,58,95,0.05); border-radius: var(--radius); cursor: pointer; transition: var(--transition); }
+.user-menu:hover { background: rgba(30,58,95,0.1); }
+.user-avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--primary); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 0.875rem; }
+.user-info { display: flex; flex-direction: column; }
+.user-name { font-weight: 600; font-size: 0.9rem; }
+.user-role { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+
+/* Auth Pages */
+.auth-page { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 2rem 1rem; background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); }
+.auth-card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow-lg); padding: 2.5rem; width: 100%; max-width: 440px; }
+.auth-header { text-align: center; margin-bottom: 2rem; }
+.auth-header .logo { justify-content: center; margin-bottom: 1rem; }
+.auth-header h1 { font-size: 1.5rem; color: var(--text); margin-bottom: 0.5rem; }
+.auth-header p { color: var(--text-muted); }
+.auth-tabs { display: flex; margin-bottom: 1.5rem; background: var(--bg); border-radius: var(--radius-sm); padding: 4px; }
+.auth-tab { flex: 1; padding: 0.7rem; border-radius: var(--radius-sm); font-weight: 600; color: var(--text-muted); background: transparent; }
+.auth-tab.active { background: var(--card); color: var(--primary); box-shadow: var(--shadow); }
+.auth-form { display: none; }
+.auth-form.active { display: block; animation: fadeIn 0.3s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.form-group { margin-bottom: 1.25rem; }
+.form-group .hint { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.35rem; }
+.form-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 1.5rem; font-size: 0.875rem; }
+.auth-divider { display: flex; align-items: center; gap: 1rem; margin: 1.5rem 0; color: var(--text-muted); font-size: 0.875rem; }
+.auth-divider::before, .auth-divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+.social-btn { display: flex; align-items: center; justify-content: center; gap: 0.5rem; width: 100%; padding: 0.7rem; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--text); font-weight: 500; }
+.social-btn:hover { background: var(--bg); border-color: var(--primary); }
+.social-btn i { font-size: 1.1rem; }
+.alert { padding: 0.85rem 1rem; border-radius: var(--radius-sm); margin-bottom: 1rem; font-size: 0.9rem; display: flex; align-items: center; gap: 0.5rem; }
+.alert-error { background: #fef2f2; border: 1px solid #fecaca; color: var(--danger); }
+.alert-success { background: #f0fdf4; border: 1px solid #bbf7d0; color: var(--success); }
+.alert-info { background: #eff6ff; border: 1px solid #bfdbfe; color: var(--info); }
+
+/* Dashboard */
+.dashboard-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem; }
+.dashboard-title h1 { font-size: 1.75rem; color: var(--primary); }
+.dashboard-title p { color: var(--text-muted); margin-top: 0.25rem; }
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+.stat-card { background: var(--card); border-radius: var(--radius); padding: 1.5rem; box-shadow: var(--shadow); border: 1px solid var(--border); display: flex; align-items: center; gap: 1rem; transition: var(--transition); }
+.stat-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-2px); }
+.stat-icon { width: 52px; height: 52px; border-radius: var(--radius); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; }
+.stat-icon.blue { background: rgba(30,58,95,0.1); color: var(--primary); }
+.stat-icon.green { background: rgba(46,125,50,0.1); color: var(--success); }
+.stat-icon.orange { background: rgba(245,127,23,0.1); color: var(--warning); }
+.stat-icon.red { background: rgba(198,40,40,0.1); color: var(--danger); }
+.stat-icon.purple { background: rgba(126,87,194,0.1); color: #7e57c2; }
+.stat-info h3 { font-size: 2rem; font-weight: 700; line-height: 1.2; }
+.stat-info p { color: var(--text-muted); font-size: 0.875rem; }
+
+/* Table */
+.table-container { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); border: 1px solid var(--border); overflow: hidden; }
+.table-responsive { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 1rem; text-align: left; border-bottom: 1px solid var(--border); }
+th { background: var(--bg); font-weight: 600; color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: var(--bg); }
+.badge { display: inline-flex; align-items: center; padding: 0.3rem 0.75rem; border-radius: 999px; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.02em; }
+.badge-declared { background: #e0e7ff; color: #3730a3; }
+.badge-transit { background: #fff3e0; color: #e65100; }
+.badge-received { background: #e8f5e9; color: #1b5e20; }
+.badge-issue { background: #fce4ec; color: #ad1457; }
+.badge-admin { background: var(--primary); color: #fff; }
+.badge-customer { background: #9ca3af; color: #fff; }
+.action-btns { display: flex; gap: 0.5rem; }
+.action-btn { width: 32px; height: 32px; border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; background: var(--bg); color: var(--text-muted); border: 1px solid var(--border); }
+.action-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+.action-btn.delete:hover { background: var(--danger); border-color: var(--danger); }
+
+/* Filters */
+.filters-bar { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem; align-items: center; background: var(--card); padding: 1rem; border-radius: var(--radius); box-shadow: var(--shadow); border: 1px solid var(--border); }
+.filter-group { display: flex; align-items: center; gap: 0.5rem; }
+.filter-group label { margin: 0; font-size: 0.875rem; color: var(--text-muted); white-space: nowrap; }
+.filter-group select, .filter-group input { width: auto; min-width: 160px; padding: 0.5rem 0.85rem; font-size: 0.875rem; }
+.search-box { flex: 1; min-width: 200px; position: relative; }
+.search-box i { position: absolute; left: 0.85rem; top: 50%; transform: translateY(-50%); color: var(--text-muted); }
+.search-box input { padding-left: 2.5rem; }
+
+/* Modal */
+.modal-overlay { position: fixed; inset: 0; background: rgba(15,23,42,0.5); z-index: 1000; display: none; align-items: center; justify-content: center; padding: 1rem; animation: fadeIn 0.2s ease; }
+.modal-overlay.active { display: flex; }
+.modal { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow-lg); width: 100%; max-width: 600px; max-height: 90vh; overflow-y: auto; animation: slideUp 0.3s ease; }
+@keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+.modal-header { display: flex; align-items: center; justify-content: space-between; padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--border); }
+.modal-header h3 { font-size: 1.1rem; }
+.modal-close { width: 36px; height: 36px; border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; background: var(--bg); color: var(--text-muted); border: 1px solid var(--border); }
+.modal-close:hover { background: var(--primary); color: #fff; }
+.modal-body { padding: 1.5rem; }
+.modal-footer { display: flex; justify-content: flex-end; gap: 0.75rem; padding: 1rem 1.5rem; border-top: 1px solid var(--border); background: var(--bg); border-radius: 0 0 var(--radius) var(--radius); }
+
+/* Order Form */
+.order-form { display: grid; gap: 1.25rem; }
+.order-form .form-row { align-items: end; }
+.file-upload { border: 2px dashed var(--border); border-radius: var(--radius); padding: 2rem; text-align: center; cursor: pointer; transition: var(--transition); }
+.file-upload:hover, .file-upload.drag-over { border-color: var(--primary); background: rgba(30,58,95,0.03); }
+.file-upload i { font-size: 2.5rem; color: var(--text-muted); margin-bottom: 0.5rem; }
+.file-upload input { display: none; }
+.file-preview { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+.file-preview-item { position: relative; width: 80px; height: 80px; border-radius: var(--radius-sm); overflow: hidden; border: 1px solid var(--border); }
+.file-preview-item img { width: 100%; height: 100%; object-fit: cover; }
+.file-preview-item .remove { position: absolute; top: 4px; right: 4px; width: 24px; height: 24px; border-radius: 50%; background: var(--danger); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; cursor: pointer; }
+
+/* Order Detail */
+.detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; }
+.detail-item { background: var(--bg); padding: 1rem; border-radius: var(--radius-sm); border: 1px solid var(--border); }
+.detail-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 0.25rem; }
+.detail-value { font-weight: 500; }
+.detail-value.text-muted { color: var(--text-muted); }
+.status-timeline { position: relative; padding-left: 1.5rem; }
+.status-timeline::before { content: ''; position: absolute; left: 6px; top: 0; bottom: 0; width: 2px; background: var(--border); }
+.timeline-item { position: relative; padding-bottom: 1.5rem; }
+.timeline-item:last-child { padding-bottom: 0; }
+.timeline-dot { position: absolute; left: -1.5rem; top: 0; width: 14px; height: 14px; border-radius: 50%; border: 3px solid var(--card); background: var(--border); z-index: 1; }
+.timeline-item.active .timeline-dot { background: var(--primary); border-color: var(--primary); box-shadow: 0 0 0 3px rgba(30,58,95,0.2); }
+.timeline-item.completed .timeline-dot { background: var(--success); border-color: var(--success); }
+.timeline-item.issue .timeline-dot { background: var(--danger); border-color: var(--danger); }
+.timeline-content { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 1rem; box-shadow: var(--shadow); }
+.timeline-time { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.25rem; }
+.timeline-title { font-weight: 600; }
+.timeline-desc { font-size: 0.875rem; color: var(--text-muted); margin-top: 0.25rem; }
+
+/* Empty State */
+.empty-state { text-align: center; padding: 3rem 2rem; color: var(--text-muted); }
+.empty-state i { font-size: 3rem; margin-bottom: 1rem; opacity: 0.5; }
+.empty-state h3 { margin-bottom: 0.5rem; color: var(--text); }
+
+/* Footer */
+.footer { background: var(--card); border-top: 1px solid var(--border); padding: 1.5rem; text-align: center; color: var(--text-muted); font-size: 0.875rem; margin-top: auto; }
+
+/* Page Sections */
+.page { display: none; }
+.page.active { display: block; animation: fadeIn 0.3s ease; }
+
+/* User Management (Admin) */
+.users-table { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); border: 1px solid var(--border); overflow: hidden; margin-top: 2rem; }
+
+/* Profile Modal */
+.profile-section { display: grid; gap: 1.5rem; }
+.profile-info { background: var(--bg); padding: 1.5rem; border-radius: var(--radius); border: 1px solid var(--border); }
+.profile-info h4 { margin-bottom: 1rem; color: var(--primary); }
+.profile-avatar-large { width: 80px; height: 80px; border-radius: 50%; background: var(--primary); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.5rem; margin-bottom: 1rem; }
+
+/* Print styles for export */
+@media print {
+  .header, .filters-bar, .action-btns, .btn, .modal-overlay, .footer, .announcement-banner { display: none !important; }
+  .main { padding: 0; max-width: none; }
+  .table-container { box-shadow: none; border: none; }
+  .stat-card { box-shadow: none; border: 1px solid var(--border); }
+}
+
+/* Mobile adjustments */
+@media (max-width: 640px) {
+  .auth-card { padding: 1.5rem; }
+  .dashboard-header { flex-direction: column; align-items: flex-start; }
+  .filters-bar { flex-direction: column; align-items: stretch; }
+  .filter-group { width: 100%; }
+  .filter-group select, .filter-group input { width: 100%; min-width: 0; }
+  .search-box { width: 100%; }
+  .modal { margin: 1rem; max-height: calc(100vh - 2rem); }
+  th, td { padding: 0.75rem 0.5rem; font-size: 0.875rem; }
+  .announcement-item { padding: 0 1rem; font-size: 0.8rem; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- Announcement Banner -->
+  <div class="announcement-banner" id="announcementBanner">
+    <button class="announcement-close" id="announcementClose"><i class="ti ti-x"></i></button>
+    <div class="announcement-track" id="announcementTrack"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="header" id="header" style="display:none;">
+    <div class="header-inner">
+      <a href="#" class="logo" id="logoLink"><i class="ti ti-truck"></i> TranHaShipment</a>
+      <nav class="nav" id="nav"></nav>
+      <div class="user-menu" id="userMenu">
+        <div class="user-avatar" id="userAvatar"></div>
+        <div class="user-info">
+          <span class="user-name" id="userName"></span>
+          <span class="user-role" id="userRole"></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main" id="main">
+    <!-- Auth Pages -->
+    <section class="page auth-page" id="loginPage">
+      <div class="auth-card">
+        <div class="auth-header">
+          <a href="#" class="logo"><i class="ti ti-truck"></i> TranHaShipment</a>
+          <h1>Đăng nhập / Đăng ký</h1>
+          <p>Uy tín luôn dẫn đầu</p>
+        </div>
+        <div class="auth-tabs">
+          <button class="auth-tab active" data-tab="login">Đăng nhập</button>
+          <button class="auth-tab" data-tab="register">Đăng ký</button>
+        </div>
+        <div id="authAlert"></div>
+        <form class="auth-form active" id="loginForm" data-tab="login">
+          <div class="form-group">
+            <label for="loginIdentifier">Email hoặc Username</label>
+            <input type="text" id="loginIdentifier" placeholder="nhập email hoặc username" required autocomplete="username">
+            <div class="hint">Bạn có thể đăng nhập bằng email hoặc username đã tạo</div>
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Mật khẩu</label>
+            <input type="password" id="loginPassword" placeholder="••••••••" required autocomplete="current-password">
+          </div>
+          <div class="form-footer">
+            <label style="display:flex;align-items:center;gap:0.5rem;cursor:pointer;">
+              <input type="checkbox" id="rememberMe"> Nhớ đăng nhập
+            </label>
+            <a href="#" class="btn btn-ghost" id="forgotPassLink">Quên mật khẩu?</a>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;margin-top:0.5rem;" id="loginBtn">Đăng nhập</button>
+        </form>
+        <form class="auth-form" id="registerForm" data-tab="register">
+          <div class="form-row form-row-2">
+            <div class="form-group">
+              <label for="regFirstName">Họ</label>
+              <input type="text" id="regFirstName" placeholder="Nguyễn" required>
+            </div>
+            <div class="form-group">
+              <label for="regLastName">Tên</label>
+              <input type="text" id="regLastName" placeholder="Văn A" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="regUsername">Username <span style="color:var(--danger);">*</span></label>
+            <input type="text" id="regUsername" placeholder="VD: nguyenvana" required pattern="[a-zA-Z0-9_]{3,20}">
+            <div class="hint">3-20 ký tự, chỉ dùng chữ, số và dấu gạch dưới</div>
+          </div>
+          <div class="form-group">
+            <label for="regEmail">Email <span style="color:var(--danger);">*</span></label>
+            <input type="email" id="regEmail" placeholder="van.a@email.com" required autocomplete="email">
+          </div>
+          <div class="form-group">
+            <label for="regPhone">Số điện thoại <span style="color:var(--danger);">*</span></label>
+            <input type="tel" id="regPhone" placeholder="0901 234 567" required autocomplete="tel">
+          </div>
+          <div class="form-group">
+            <label for="regPassword">Mật khẩu <span style="color:var(--danger);">*</span></label>
+            <input type="password" id="regPassword" placeholder="Tối thiểu 6 ký tự" required minlength="6" autocomplete="new-password">
+          </div>
+          <div class="form-group">
+            <label for="regConfirmPassword">Xác nhận mật khẩu <span style="color:var(--danger);">*</span></label>
+            <input type="password" id="regConfirmPassword" placeholder="Nhập lại mật khẩu" required autocomplete="new-password">
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;margin-top:0.5rem;" id="registerBtn">Tạo tài khoản</button>
+        </form>
+        <div class="auth-divider">hoặc</div>
+        <button class="social-btn" id="googleLogin"><i class="ti ti-brand-google"></i> Tiếp tục với Google</button>
+        <button class="social-btn" style="margin-top:0.5rem;" id="zaloLogin"><i class="ti ti-brand-zalo"></i> Tiếp tục với Zalo</button>
+      </div>
+    </section>
+
+    <!-- Admin Dashboard -->
+    <section class="page" id="adminDashboard">
+      <div class="dashboard-header">
+        <div class="dashboard-title">
+          <h1>Bảng điều khiển Admin</h1>
+          <p>Tổng quan hệ thống - TranHaShipment</p>
+        </div>
+        <div style="display:flex;gap:0.5rem;">
+          <button class="btn btn-secondary" id="btnManageUsers"><i class="ti ti-users"></i> Quản lý user</button>
+          <button class="btn btn-secondary" id="btnManageAnnouncements"><i class="ti ti-broadcast"></i> Thông báo</button>
+          <button class="btn btn-primary" id="btnExportExcel"><i class="ti ti-file-spreadsheet"></i> Xuất Excel</button>
+        </div>
+      </div>
+      <div class="stats-grid" id="adminStats"></div>
+      <div class="filters-bar">
+        <div class="search-box"><i class="ti ti-search"></i><input type="text" id="adminSearch" placeholder="Tìm SĐT, mã vận đơn, tên người gửi..."></div>
+        <div class="filter-group"><label>Trạng thái</label><select id="adminFilterStatus"><option value="">Tất cả</option><option value="declared">Đã khai báo</option><option value="transit">Đang vận chuyển</option><option value="received">Đã nhận</option><option value="issue">Có vấn đề</option></select></div>
+        <div class="filter-group"><label>Ngày từ</label><input type="date" id="adminFilterDateFrom"></div>
+        <div class="filter-group"><label>Ngày đến</label><input type="date" id="adminFilterDateTo"></div>
+        <button class="btn btn-secondary" id="adminClearFilters">Xóa bộ lọc</button>
+      </div>
+      <div class="table-container">
+        <div class="table-responsive">
+          <table id="adminOrdersTable">
+            <thead>
+              <tr>
+                <th>Mã đơn</th>
+                <th>Người gửi</th>
+                <th>SĐT</th>
+                <th>Hàng hóa</th>
+                <th>Giá trị</th>
+                <th>Đơn vị VC / Mã VĐ</th>
+                <th>Ngày gửi</th>
+                <th>Trạng thái</th>
+                <th>Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="adminOrdersBody"></tbody>
+          </table>
+        </div>
+        <div class="empty-state" id="adminEmptyState" style="display:none;">
+          <i class="ti ti-box"></i>
+          <h3>Chưa có đơn hàng nào</h3>
+          <p>Đơn hàng mới sẽ xuất hiện ở đây khi khách hàng khai báo</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Admin Users Management -->
+    <section class="page" id="adminUsers">
+      <div class="dashboard-header">
+        <div class="dashboard-title">
+          <h1>Quản lý người dùng</h1>
+          <p>Danh sách tất cả tài khoản trên hệ thống</p>
+        </div>
+        <button class="btn btn-primary" id="btnAddUser"><i class="ti ti-user-plus"></i> Thêm user</button>
+      </div>
+      <div class="filters-bar">
+        <div class="search-box"><i class="ti ti-search"></i><input type="text" id="userSearch" placeholder="Tìm tên, email, username, SĐT..."></div>
+        <div class="filter-group"><label>Vai trò</label><select id="userFilterRole"><option value="">Tất cả</option><option value="admin">Admin</option><option value="customer">Khách hàng</option></select></div>
+        <button class="btn btn-secondary" id="userClearFilters">Xóa bộ lọc</button>
+      </div>
+      <div class="table-container">
+        <div class="table-responsive">
+          <table id="usersTable">
+            <thead>
+              <tr>
+                <th>Username</th>
+                <th>Họ tên</th>
+                <th>Email</th>
+                <th>SĐT</th>
+                <th>Vai trò</th>
+                <th>Ngày tạo</th>
+                <th>Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="usersBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Customer Dashboard -->
+    <section class="page" id="customerDashboard">
+      <div class="dashboard-header">
+        <div class="dashboard-title">
+          <h1>Đơn hàng của tôi</h1>
+          <p>Theo dõi trạng thái các đơn đã khai báo</p>
+        </div>
+        <button class="btn btn-primary" id="btnCreateOrder"><i class="ti ti-plus"></i> Khai báo đơn mới</button>
+      </div>
+      <div class="stats-grid" id="customerStats"></div>
+      <div class="filters-bar">
+        <div class="search-box"><i class="ti ti-search"></i><input type="text" id="customerSearch" placeholder="Tìm mã vận đơn, tên hàng..."></div>
+        <div class="filter-group"><label>Trạng thái</label><select id="customerFilterStatus"><option value="">Tất cả</option><option value="declared">Đã khai báo</option><option value="transit">Đang vận chuyển</option><option value="received">Đã nhận</option><option value="issue">Có vấn đề</option></select></div>
+        <button class="btn btn-secondary" id="customerClearFilters">Xóa bộ lọc</button>
+      </div>
+      <div class="table-container">
+        <div class="table-responsive">
+          <table id="customerOrdersTable">
+            <thead>
+              <tr>
+                <th>Mã đơn</th>
+                <th>Hàng hóa</th>
+                <th>Giá trị</th>
+                <th>Đơn vị VC / Mã VĐ</th>
+                <th>Ngày gửi</th>
+                <th>Trạng thái</th>
+                <th>Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="customerOrdersBody"></tbody>
+          </table>
+        </div>
+        <div class="empty-state" id="customerEmptyState" style="display:none;">
+          <i class="ti ti-box"></i>
+          <h3>Bạn chưa có đơn hàng nào</h3>
+          <p>Nhấn "Khai báo đơn mới" để tạo đơn hàng đầu tiên</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Order Detail Modal -->
+    <div class="modal-overlay" id="orderDetailModal">
+      <div class="modal">
+        <div class="modal-header">
+          <h3 id="detailModalTitle">Chi tiết đơn hàng</h3>
+          <button class="modal-close" id="closeDetailModal"><i class="ti ti-x"></i></button>
+        </div>
+        <div class="modal-body" id="detailModalBody"></div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" id="closeDetailModalBtn">Đóng</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Order Form Modal -->
+    <div class="modal-overlay" id="orderFormModal">
+      <div class="modal" style="max-width:720px;">
+        <div class="modal-header">
+          <h3 id="orderFormTitle">Khai báo đơn hàng mới</h3>
+          <button class="modal-close" id="closeOrderFormModal"><i class="ti ti-x"></i></button>
+        </div>
+        <div class="modal-body">
+          <form id="orderForm" class="order-form" novalidate>
+            <div id="formAlert"></div>
+            <input type="hidden" name="orderId" id="orderId">
+            <div class="form-row form-row-2">
+              <div class="form-group">
+                <label>Người gửi <span style="color:var(--danger);">*</span></label>
+                <input type="text" name="senderName" id="senderName" required readonly>
+              </div>
+              <div class="form-group">
+                <label>SĐT người gửi <span style="color:var(--danger);">*</span></label>
+                <input type="tel" name="senderPhone" id="senderPhone" required readonly>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Tên hàng / Mô tả <span style="color:var(--danger);">*</span></label>
+              <input type="text" name="itemName" id="itemName" placeholder="Ví dụ: Áo thun, Điện thoại, Tài liệu..." required>
+            </div>
+            <div class="form-row form-row-3">
+              <div class="form-group">
+                <label>Số lượng <span style="color:var(--danger);">*</span></label>
+                <input type="number" name="quantity" id="quantity" min="1" value="1" required>
+              </div>
+              <div class="form-group">
+                <label>Khối lượng (kg) <span style="color:var(--danger);">*</span></label>
+                <input type="number" name="weight" id="weight" min="0.1" step="0.1" value="0.5" required>
+              </div>
+              <div class="form-group">
+                <label>Giá trị hàng (VNĐ) <span style="color:var(--danger);">*</span></label>
+                <input type="number" name="value" id="value" min="0" step="1000" placeholder="0" required>
+              </div>
+            </div>
+            <div class="form-row form-row-2">
+              <div class="form-group">
+                <label>Đơn vị vận chuyển <span style="color:var(--danger);">*</span></label>
+                <select name="carrier" id="carrier" required>
+                  <option value="">Chọn đơn vị</option>
+                  <option value="ghn">GHN (Giao Hàng Nhanh)</option>
+                  <option value="ghtk">GHTK</option>
+                  <option value="jtex">J&T Express</option>
+                  <option value="viettelpost">Viettel Post</option>
+                  <option value="vnpost">VNPost (EMS)</option>
+                  <option value="ninja">Ninja Van</option>
+                  <option value="best">Best Express</option>
+                  <option value="other">Khác</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Mã vận đơn <span style="color:var(--danger);">*</span></label>
+                <input type="text" name="trackingNumber" id="trackingNumber" placeholder="Ví dụ: GHN123456789" required>
+              </div>
+            </div>
+            <div class="form-row form-row-2">
+              <div class="form-group">
+                <label>Ngày gửi dự kiến</label>
+                <input type="date" name="shipDate" id="shipDate">
+              </div>
+              <div class="form-group">
+                <label>Phương thức thanh toán</label>
+                <select name="paymentMethod" id="paymentMethod">
+                  <option value="cod">COD (Thu hộ)</option>
+                  <option value="prepaid">Đã thanh toán</option>
+                  <option value="receiver_pays">Người nhận trả</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Ghi chú</label>
+              <textarea name="notes" id="notes" rows="3" placeholder="Yêu cầu đặc biệt, lưu ý khi giao..."></textarea>
+            </div>
+            <div class="form-group">
+              <label>Ảnh hàng / Hóa đơn (tối đa 5 ảnh)</label>
+              <div class="file-upload" id="fileUpload">
+                <i class="ti ti-cloud-upload"></i>
+                <p>Kéo thả hoặc nhấn để chọn ảnh</p>
+                <input type="file" name="images" id="imagesInput" accept="image/*" multiple>
+              </div>
+              <div class="file-preview" id="filePreview"></div>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cancelOrderForm">Hủy</button>
+          <button type="submit" class="btn btn-primary" id="submitOrderForm"><i class="ti ti-device-floppy"></i> Lưu đơn hàng</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Status Update Modal (Admin) -->
+    <div class="modal-overlay" id="statusModal">
+      <div class="modal">
+        <div class="modal-header">
+          <h3>Cập nhật trạng thái đơn hàng</h3>
+          <button class="modal-close" id="closeStatusModal"><i class="ti ti-x"></i></button>
+        </div>
+        <div class="modal-body">
+          <div id="statusAlert"></div>
+          <input type="hidden" id="statusOrderId">
+          <div class="form-group">
+            <label>Trạng thái mới <span style="color:var(--danger);">*</span></label>
+            <select id="newStatus" required>
+              <option value="declared">Đã khai báo</option>
+              <option value="transit">Đang vận chuyển</option>
+              <option value="received">Đã nhận</option>
+              <option value="issue">Có vấn đề (thiếu/hỏng/sai)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Ghi chú admin</label>
+            <textarea id="adminNote" rows="3" placeholder="Lý do thay đổi, ghi chú nội bộ..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" id="cancelStatusUpdate">Hủy</button>
+          <button class="btn btn-primary" id="confirmStatusUpdate"><i class="ti ti-check"></i> Cập nhật</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Delete Confirm Modal -->
+    <div class="modal-overlay" id="deleteModal">
+      <div class="modal">
+        <div class="modal-header">
+          <h3>Xác nhận xóa</h3>
+          <button class="modal-close" id="closeDeleteModal"><i class="ti ti-x"></i></button>
+        </div>
+        <div class="modal-body">
+          <p>Bạn có chắc chắn muốn xóa đơn hàng này? Hành động không thể hoàn tác.</p>
+          <input type="hidden" id="deleteOrderId">
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" id="cancelDelete">Hủy</button>
+          <button class="btn btn-danger" id="confirmDelete">Xóa vĩnh viễn</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div class="modal-overlay" id="profileModal">
+      <div class="modal">
+        <div class="modal-header">
+          <h3>Hồ sơ cá nhân</h3>
+          <button class="modal-close" id="closeProfileModal"><i class="ti ti-x"></i></button>
+        </div>
+        <div class="modal-body">
+          <div id="profileAlert"></div>
+          <div class="profile-section">
+            <div class="profile-info">
+              <div class="profile-avatar-large" id="profileAvatar"></div>
+              <h4>Thông tin tài khoản</h4>
+              <div class="form-row form-row-2">
+                <div class="form-group">
+                  <label>Username</label>
+                  <input type="text" id="profileUsername" readonly style="background:var(--bg);">
+                </div>
+                <div class="form-group">
+                  <label>Email</label>
+                  <input type="email" id="profileEmail" readonly style="background:var(--bg);">
+                </div>
+              </div>
+              <div class="form-row form-row-2">
+                <div class="form-group">
+                  <label>Họ tên</label>
+                  <input type="text" id="profileFullName" readonly style="background:var(--bg);">
+                </div>
+                <div class="form-group">
+                  <label>SĐT</label>
+                  <input type="tel" id="profilePhone" readonly style="background:var(--bg);">
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Vai trò</label>
+                <input type="text" id="profileRole" readonly style="background:var(--bg);">
+              </div>
+            </div>
+            <div class="profile-info">
+              <h4>Đổi mật khẩu</h4>
+              <div class="form-group">
+                <label>Mật khẩu hiện tại</label>
+                <input type="password" id="currentPassword" placeholder="Nhập mật khẩu hiện tại">
+              </div>
+              <div class="form-group">
+                <label>Mật khẩu mới</label>
+                <input type="password" id="newPassword" placeholder="Tối thiểu 6 ký tự" minlength="6">
+              </div>
+              <div class="form-group">
+                <label>Xác nhận mật khẩu mới</label>
+                <input type="password" id="confirmNewPassword" placeholder="Nhập lại mật khẩu mới">
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" id="cancelProfile">Đóng</button>
+          <button class="btn btn-primary" id="saveProfile"><i class="ti ti-check"></i> Lưu thay đổi</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add/Edit User Modal (Admin) -->
+    <div class="modal-overlay" id="userModal">
+      <div class="modal">
+        <div class="modal-header">
+          <h3 id="userModalTitle">Thêm người dùng</h3>
+          <button class="modal-close" id="closeUserModal"><i class="ti ti-x"></i></button>
+        </div>
+        <div class="modal-body">
+          <div id="userAlert"></div>
+          <form id="userForm" class="order-form" novalidate>
+            <input type="hidden" id="editUserId">
+            <div class="form-row form-row-2">
+              <div class="form-group">
+                <label>Họ <span style="color:var(--danger);">*</span></label>
+                <input type="text" id="userFirstName" required>
+              </div>
+              <div class="form-group">
+                <label>Tên <span style="color:var(--danger);">*</span></label>
+                <input type="text" id="userLastName" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Username <span style="color:var(--danger);">*</span></label>
+              <input type="text" id="userUsername" required pattern="[a-zA-Z0-9_]{3,20}">
+              <div class="hint">3-20 ký tự, chỉ dùng chữ, số và dấu gạch dưới</div>
+            </div>
+            <div class="form-group">
+              <label>Email <span style="color:var(--danger);">*</span></label>
+              <input type="email" id="userEmail" required>
+            </div>
+            <div class="form-group">
+              <label>SĐT <span style="color:var(--danger);">*</span></label>
+              <input type="tel" id="userPhone" required>
+            </div>
+            <div class="form-group">
+              <label>Mật khẩu <span style="color:var(--danger);">*</span></label>
+              <input type="password" id="userPassword" required minlength="6">
+            </div>
+            <div class="form-group">
+              <label>Vai trò <span style="color:var(--danger);">*</span></label>
+              <select id="userRole" required>
+                <option value="customer">Khách hàng</option>
+                <option value="admin">Quản trị viên</option>
+              </select>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" id="cancelUserForm">Hủy</button>
+          <button class="btn btn-primary" id="saveUserForm"><i class="ti ti-check"></i> Lưu</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Announcement Management Modal (Admin) -->
+    <div class="modal-overlay" id="announcementModal">
+      <div class="modal">
+        <div class="modal-header">
+          <h3>Quản lý thông báo</h3>
+          <button class="modal-close" id="closeAnnouncementModal"><i class="ti ti-x"></i></button>
+        </div>
+        <div class="modal-body">
+          <div id="announcementAlert"></div>
+          <div class="form-group">
+            <label>Nội dung thông báo <span style="color:var(--danger);">*</span></label>
+            <textarea id="announcementContent" rows="4" placeholder="Nhập nội dung thông báo chạy trên banner..."></textarea>
+            <div class="hint">Bạn có thể nhập nhiều thông báo, mỗi dòng một thông báo</div>
+          </div>
+          <div class="form-group">
+            <label>Loại thông báo</label>
+            <select id="announcementType">
+              <option value="info">Thông tin chung</option>
+              <option value="promotion">Khuyến mãi</option>
+              <option value="urgent">Khẩn cấp</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" id="cancelAnnouncement">Đóng</button>
+          <button class="btn btn-primary" id="saveAnnouncement"><i class="ti ti-check"></i> Lưu thông báo</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <span>TranHaShipment - Uy tín luôn dẫn đầu</span> | Phiên bản Demo 2.0
+  </footer>
+</div>
+
+<script>
+// ============ DATA & STATE ============
+const STORAGE_KEYS = {
+  USERS: 'tranha_users_v2',
+  ORDERS: 'tranha_orders_v2',
+  ANNOUNCEMENTS: 'tranha_announcements',
+  CURRENT_USER: 'tranha_current_user_v2',
+  REMEMBER_ME: 'tranha_remember_me_v2',
+  HIDE_BANNER: 'tranha_hide_banner'
+};
+
+const STATUS_LABELS = {
+  declared: 'Đã khai báo',
+  transit: 'Đang vận chuyển',
+  received: 'Đã nhận',
+  issue: 'Có vấn đề'
+};
+
+const STATUS_BADGE_CLASS = {
+  declared: 'badge-declared',
+  transit: 'badge-transit',
+  received: 'badge-received',
+  issue: 'badge-issue'
+};
+
+const CARRIER_LABELS = {
+  ghn: 'GHN',
+  ghtk: 'GHTK',
+  jtex: 'J&T Express',
+  viettelpost: 'Viettel Post',
+  vnpost: 'VNPost (EMS)',
+  ninja: 'Ninja Van',
+  best: 'Best Express',
+  other: 'Khác'
+};
+
+let currentUser = null;
+let orders = [];
+let users = [];
+let announcements = [];
+let editingOrderId = null;
+let selectedFiles = [];
+let editingUserId = null;
+
+// ============ UTILITIES ============
+const $ = (sel, ctx = document) => ctx.querySelector(sel);
+const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
+
+function formatCurrency(val) {
+  return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND', maximumFractionDigits: 0 }).format(val);
+}
+function formatDate(dateStr) {
+  if (!dateStr) return '-';
+  const d = new Date(dateStr);
+  return d.toLocaleDateString('vi-VN');
+}
+function formatDateTime(dateStr) {
+  if (!dateStr) return '-';
+  const d = new Date(dateStr);
+  return d.toLocaleString('vi-VN');
+}
+function generateOrderId() {
+  const now = new Date();
+  const prefix = 'THS';
+  const datePart = now.toISOString().slice(2,10).replace(/-/g,'');
+  const random = Math.random().toString(36).substring(2,6).toUpperCase();
+  return `${prefix}${datePart}${random}`;
+}
+function showAlert(containerId, message, type = 'error') {
+  const container = $(`#${containerId}`);
+  if (!container) return;
+  container.innerHTML = `<div class="alert alert-${type}"><i class="ti ti-${type === 'error' ? 'alert-circle' : type === 'success' ? 'check-circle' : 'info-circle'}"></i>${message}</div>`;
+  setTimeout(() => container.innerHTML = '', 5000);
+}
+function showModal(modalId) { $(`#${modalId}`).classList.add('active'); document.body.style.overflow = 'hidden'; }
+function hideModal(modalId) { $(`#${modalId}`).classList.remove('active'); document.body.style.overflow = ''; }
+function setActivePage(pageId) {
+  $$('.page').forEach(p => p.classList.remove('active'));
+  $(`#${pageId}`).classList.add('active');
+  window.scrollTo(0, 0);
+}
+function validatePhone(phone) {
+  return /^(0[3|5|7|8|9])+([0-9]{8})$/.test(phone.replace(/\s/g, ''));
+}
+function validateEmail(email) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+function validateUsername(username) {
+  return /^[a-zA-Z0-9_]{3,20}$/.test(username);
+}
+function getInitials(name) {
+  return name.split(' ').map(w => w[0]).join('').toUpperCase().slice(0,2);
+}
+function debounce(fn, delay) {
+  let timeoutId;
+  return (...args) => {
+    clearTimeout(timeoutId);
+    timeoutId = setTimeout(() => fn.apply(this, args), delay);
+  };
+}
+
+// ============ STORAGE ============
+function loadData() {
+  try {
+    users = JSON.parse(localStorage.getItem(STORAGE_KEYS.USERS) || '[]');
+    orders = JSON.parse(localStorage.getItem(STORAGE_KEYS.ORDERS) || '[]');
+    announcements = JSON.parse(localStorage.getItem(STORAGE_KEYS.ANNOUNCEMENTS) || '[]');
+    const remembered = localStorage.getItem(STORAGE_KEYS.REMEMBER_ME);
+    if (remembered) {
+      const userData = JSON.parse(remembered);
+      const user = users.find(u => (u.email === userData.identifier || u.username === userData.identifier) && u.password === userData.password);
+      if (user) currentUser = user;
+    } else {
+      const sessionUser = sessionStorage.getItem(STORAGE_KEYS.CURRENT_USER);
+      if (sessionUser) currentUser = JSON.parse(sessionUser);
+    }
+  } catch (e) { console.error('Load data error:', e); }
+}
+function saveData() {
+  localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(users));
+  localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(orders));
+  localStorage.setItem(STORAGE_KEYS.ANNOUNCEMENTS, JSON.stringify(announcements));
+}
+function setCurrentUser(user, remember) {
+  currentUser = user;
+  if (remember) {
+    localStorage.setItem(STORAGE_KEYS.REMEMBER_ME, JSON.stringify({ identifier: user.email, password: user.password }));
+    sessionStorage.removeItem(STORAGE_KEYS.CURRENT_USER);
+  } else {
+    sessionStorage.setItem(STORAGE_KEYS.CURRENT_USER, JSON.stringify(user));
+    localStorage.removeItem(STORAGE_KEYS.REMEMBER_ME);
+  }
+  updateHeader();
+}
+function clearCurrentUser() {
+  currentUser = null;
+  localStorage.removeItem(STORAGE_KEYS.REMEMBER_ME);
+  sessionStorage.removeItem(STORAGE_KEYS.CURRENT_USER);
+  updateHeader();
+}
+
+// ============ SEED DATA ============
+function seedDemoData() {
+  if (users.length === 0) {
+    users = [
+      { id: 'admin1', username: 'admin', email: 'admin@tranha.vn', password: 'admin123', firstName: 'Quản trị', lastName: 'Viên', phone: '0900000001', role: 'admin', createdAt: new Date().toISOString() },
+      { id: 'user1', username: 'nguyenvana', email: 'khach1@email.com', password: '123456', firstName: 'Nguyễn', lastName: 'Văn An', phone: '0901234567', role: 'customer', createdAt: new Date().toISOString() },
+      { id: 'user2', username: 'tranb', email: 'khach2@email.com', password: '123456', firstName: 'Trần', lastName: 'Thị Bình', phone: '0907654321', role: 'customer', createdAt: new Date().toISOString() }
+    ];
+    saveData();
+  }
+  if (orders.length === 0) {
+    const demoOrders = [
+      { id: generateOrderId(), userId: 'user1', senderName: 'Nguyễn Văn An', senderPhone: '0901234567', itemName: 'Áo thun cotton', quantity: 10, weight: 2.5, value: 1500000, carrier: 'ghn', trackingNumber: 'GHN123456789', shipDate: '2025-01-15', paymentMethod: 'cod', notes: 'Giao giờ hành chính', status: 'received', statusHistory: [{status:'declared',at:new Date(Date.now()-86400000*5).toISOString()},{status:'transit',at:new Date(Date.now()-86400000*3).toISOString()},{status:'received',at:new Date(Date.now()-86400000*1).toISOString()}], images: [], createdAt: new Date(Date.now()-86400000*5).toISOString(), updatedAt: new Date(Date.now()-86400000*1).toISOString() },
+      { id: generateOrderId(), userId: 'user1', senderName: 'Nguyễn Văn An', senderPhone: '0901234567', itemName: 'Điện thoại iPhone 15', quantity: 1, weight: 0.3, value: 22000000, carrier: 'ghtk', trackingNumber: 'GHTK987654321', shipDate: '2025-01-18', paymentMethod: 'prepaid', notes: 'Hàng dễ vỡ, đóng cẩn thận', status: 'transit', statusHistory: [{status:'declared',at:new Date(Date.now()-86400000*2).toISOString()},{status:'transit',at:new Date(Date.now()-86400000*1).toISOString()}], images: [], createdAt: new Date(Date.now()-86400000*2).toISOString(), updatedAt: new Date(Date.now()-86400000*1).toISOString() },
+      { id: generateOrderId(), userId: 'user2', senderName: 'Trần Thị Bình', senderPhone: '0907654321', itemName: 'Tài liệu hợp đồng', quantity: 50, weight: 1.2, value: 500000, carrier: 'viettelpost', trackingNumber: 'VTP555666777', shipDate: '2025-01-20', paymentMethod: 'receiver_pays', notes: '', status: 'declared', statusHistory: [{status:'declared',at:new Date().toISOString()}], images: [], createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() },
+      { id: generateOrderId(), userId: 'user2', senderName: 'Trần Thị Bình', senderPhone: '0907654321', itemName: 'Giày thể thao', quantity: 5, weight: 3, value: 3500000, carrier: 'jtex', trackingNumber: 'JTEX111222333', shipDate: '2025-01-10', paymentMethod: 'cod', notes: '', status: 'issue', statusHistory: [{status:'declared',at:new Date(Date.now()-86400000*10).toISOString()},{status:'transit',at:new Date(Date.now()-86400000*7).toISOString()},{status:'issue',at:new Date(Date.now()-86400000*2).toISOString()}], images: [], createdAt: new Date(Date.now()-86400000*10).toISOString(), updatedAt: new Date(Date.now()-86400000*2).toISOString() }
+    ];
+    orders = demoOrders;
+    saveData();
+  }
+  if (announcements.length === 0) {
+    announcements = [
+      { id: 1, content: '🎉 Khuyến mãi 10% phí vận chuyển cho đơn hàng đầu tiên!', type: 'promotion' },
+      { id: 2, content: '📦 Thời gian nhận hàng Tết: đến hết 25 tháng Chạp', type: 'info' },
+      { id: 3, content: '⚡ Cập nhật: Đã khôi phục hệ thống sau bảo trì', type: 'urgent' }
+    ];
+    saveData();
+  }
+}
+
+// ============ ANNOUNCEMENT BANNER ============
+function renderAnnouncements() {
+  const track = $('#announcementTrack');
+  const banner = $('#announcementBanner');
+
+  if (localStorage.getItem(STORAGE_KEYS.HIDE_BANNER) === 'true' || announcements.length === 0) {
+    banner.style.display = 'none';
+    return;
+  }
+
+  banner.style.display = 'block';
+
+  const icons = { promotion: 'ti-gift', info: 'ti-info-circle', urgent: 'ti-alert-triangle' };
+  const colors = { promotion: '#e8a838', info: '#0277bd', urgent: '#c62828' };
+
+  track.innerHTML = announcements.map(a => `
+    <div class="announcement-item">
+      <i class="ti ${icons[a.type] || 'ti-broadcast'}" style="color:${colors[a.type] || '#e8a838'}"></i>
+      <span>${a.content}</span>
+    </div>
+  `).join('');
+
+  $('#announcementClose').onclick = () => {
+    banner.style.display = 'none';
+    localStorage.setItem(STORAGE_KEYS.HIDE_BANNER, 'true');
+  };
+}
+
+// Đồng bộ dữ liệu giữa các tab: khi tab khác (vd admin) thay đổi localStorage
+// thì tab này tự nạp lại dữ liệu và render lại giao diện.
+function syncAcrossTabs() {
+  window.addEventListener('storage', e => {
+    if (!e.key) return;
+    const relevant = [STORAGE_KEYS.USERS, STORAGE_KEYS.ORDERS, STORAGE_KEYS.ANNOUNCEMENTS];
+    if (!relevant.includes(e.key)) return;
+
+    loadData();
+    renderAnnouncements();
+
+    if (currentUser) {
+      if (currentUser.role === 'admin') renderAdminDashboard();
+      else renderCustomerDashboard();
+      if ($('#adminUsers').classList.contains('active')) renderUsersTable();
+    }
+  });
+}
+
+// ============ HEADER & NAV ============
+function updateHeader() {
+  const header = $('#header');
+  const userMenu = $('#userMenu');
+  const nav = $('#nav');
+  const logoLink = $('#logoLink');
+
+  if (currentUser) {
+    header.style.display = 'block';
+    userMenu.style.display = 'flex';
+    $('#userAvatar').textContent = getInitials(`${currentUser.firstName} ${currentUser.lastName}`);
+    $('#userName').textContent = `${currentUser.firstName} ${currentUser.lastName}`;
+    $('#userRole').textContent = currentUser.role === 'admin' ? 'Quản trị viên' : 'Khách hàng';
+
+    // Click user menu to open profile
+    userMenu.onclick = () => openProfile();
+
+    // Nav items based on role
+    if (currentUser.role === 'admin') {
+      nav.innerHTML = `
+        <a href="#" class="nav-link active" data-page="adminDashboard"><i class="ti ti-layout-dashboard"></i> Tổng quan</a>
+        <a href="#" class="nav-link" data-page="adminUsers"><i class="ti ti-users"></i> Người dùng</a>
+      `;
+    } else {
+      nav.innerHTML = `
+        <a href="#" class="nav-link active" data-page="customerDashboard"><i class="ti ti-layout-dashboard"></i> Đơn hàng của tôi</a>
+        <a href="#" class="nav-link" data-page="createOrder"><i class="ti ti-plus-circle"></i> Khai báo đơn</a>
+      `;
+    }
+
+    $$('.nav-link', nav).forEach(link => {
+      link.addEventListener('click', e => {
+        e.preventDefault();
+        $$('.nav-link', nav).forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+        const page = link.dataset.page;
+        if (page === 'createOrder') { openOrderForm(); }
+        else { setActivePage(page); renderPage(page); }
+      });
+    });
+
+    logoLink.onclick = e => {
+      e.preventDefault();
+      if (currentUser.role === 'admin') setActivePage('adminDashboard');
+      else setActivePage('customerDashboard');
+    };
+  } else {
+    header.style.display = 'none';
+    setActivePage('loginPage');
+  }
+}
+
+function renderPage(page) {
+  if (page === 'adminDashboard') renderAdminDashboard();
+  else if (page === 'adminUsers') renderUsersTable();
+  else if (page === 'customerDashboard') renderCustomerDashboard();
+}
+
+// ============ AUTH ============
+function initAuth() {
+  // Tab switching
+  $$('.auth-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      $$('.auth-tab').forEach(t => t.classList.remove('active'));
+      $$('.auth-form').forEach(f => f.classList.remove('active'));
+      tab.classList.add('active');
+      $(`#${tab.dataset.tab}Form`).classList.add('active');
+      $('#authAlert').innerHTML = '';
+    });
+  });
+
+  // Login form
+  $('#loginForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const identifier = $('#loginIdentifier').value.trim().toLowerCase();
+    const password = $('#loginPassword').value;
+    const remember = $('#rememberMe').checked;
+
+    // Find user by email OR username
+    const user = users.find(u => (u.email === identifier || u.username === identifier) && u.password === password);
+    if (user) {
+      setCurrentUser(user, remember);
+      $('#authAlert').innerHTML = '';
+      if (user.role === 'admin') {
+        setActivePage('adminDashboard');
+        renderAdminDashboard();
+      } else {
+        setActivePage('customerDashboard');
+        renderCustomerDashboard();
+      }
+      $('#loginForm').reset();
+    } else {
+      showAlert('authAlert', 'Email/Username hoặc mật khẩu không đúng');
+    }
+  });
+
+  // Register form
+  $('#registerForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const firstName = $('#regFirstName').value.trim();
+    const lastName = $('#regLastName').value.trim();
+    const username = $('#regUsername').value.trim().toLowerCase();
+    const email = $('#regEmail').value.trim().toLowerCase();
+    const phone = $('#regPhone').value.trim();
+    const password = $('#regPassword').value;
+    const confirmPassword = $('#regConfirmPassword').value;
+
+    if (!validateUsername(username)) return showAlert('authAlert', 'Username không hợp lệ (3-20 ký tự, chỉ dùng chữ, số và dấu gạch dưới)');
+    if (!validateEmail(email)) return showAlert('authAlert', 'Email không hợp lệ');
+    if (!validatePhone(phone)) return showAlert('authAlert', 'Số điện thoại không hợp lệ (VD: 0901234567)');
+    if (password !== confirmPassword) return showAlert('authAlert', 'Mật khẩu xác nhận không khớp');
+    if (users.some(u => u.email === email || u.username === username)) return showAlert('authAlert', 'Email hoặc Username đã được đăng ký');
+
+    const newUser = {
+      id: 'user_' + Date.now(),
+      username, email, password, firstName, lastName, phone,
+      role: 'customer', createdAt: new Date().toISOString()
+    };
+    users.push(newUser);
+    saveData();
+    showAlert('authAlert', 'Đăng ký thành công! Đang chuyển đến đăng nhập...', 'success');
+    setTimeout(() => {
+      $$('.auth-tab')[0].click();
+      $('#loginIdentifier').value = username;
+      $('#registerForm').reset();
+    }, 1500);
+  });
+
+  // Social login (demo)
+  $('#googleLogin').addEventListener('click', () => showAlert('authAlert', 'Demo: Tính năng đăng nhập Google chưa được kết nối', 'info'));
+  $('#zaloLogin').addEventListener('click', () => showAlert('authAlert', 'Demo: Tính năng đăng nhập Zalo chưa được kết nối', 'info'));
+  $('#forgotPassLink').addEventListener('click', e => { e.preventDefault(); showAlert('authAlert', 'Demo: Chức năng quên mật khẩu chưa triển khai', 'info'); });
+
+  // Logout - add button to user menu
+  const logoutBtn = document.createElement('button');
+  logoutBtn.className = 'btn btn-ghost btn-sm';
+  logoutBtn.innerHTML = '<i class="ti ti-logout"></i>';
+  logoutBtn.style.marginLeft = '0.5rem';
+  logoutBtn.onclick = (e) => {
+    e.stopPropagation();
+    clearCurrentUser();
+    setActivePage('loginPage');
+  };
+  $('#userMenu').appendChild(logoutBtn);
+}
+
+// ============ PROFILE ============
+function openProfile() {
+  if (!currentUser) return;
+
+  $('#profileUsername').value = currentUser.username || '';
+  $('#profileEmail').value = currentUser.email;
+  $('#profileFullName').value = `${currentUser.firstName} ${currentUser.lastName}`;
+  $('#profilePhone').value = currentUser.phone;
+  $('#profileRole').value = currentUser.role === 'admin' ? 'Quản trị viên' : 'Khách hàng';
+  $('#profileAvatar').textContent = getInitials(`${currentUser.firstName} ${currentUser.lastName}`);
+
+  // Clear password fields
+  $('#currentPassword').value = '';
+  $('#newPassword').value = '';
+  $('#confirmNewPassword').value = '';
+  $('#profileAlert').innerHTML = '';
+
+  showModal('profileModal');
+}
+
+$('#saveProfile').addEventListener('click', () => {
+  const currentPass = $('#currentPassword').value;
+  const newPass = $('#newPassword').value;
+  const confirmPass = $('#confirmNewPassword').value;
+
+  if (!currentPass && !newPass && !confirmPass) {
+    hideModal('profileModal');
+    return;
+  }
+
+  if (currentPass !== currentUser.password) {
+    showAlert('profileAlert', 'Mật khẩu hiện tại không đúng');
+    return;
+  }
+
+  if (newPass.length < 6) {
+    showAlert('profileAlert', 'Mật khẩu mới phải có ít nhất 6 ký tự');
+    return;
+  }
+
+  if (newPass !== confirmPass) {
+    showAlert('profileAlert', 'Mật khẩu xác nhận không khớp');
+    return;
+  }
+
+  // Update password
+  const userIndex = users.findIndex(u => u.id === currentUser.id);
+  users[userIndex].password = newPass;
+  currentUser.password = newPass;
+  saveData();
+  setCurrentUser(currentUser, localStorage.getItem(STORAGE_KEYS.REMEMBER_ME) !== null);
+
+  showAlert('profileAlert', 'Đổi mật khẩu thành công!', 'success');
+  setTimeout(() => {
+    $('#currentPassword').value = '';
+    $('#newPassword').value = '';
+    $('#confirmNewPassword').value = '';
+    hideModal('profileModal');
+  }, 1500);
+});
+
+$('#cancelProfile').addEventListener('click', () => hideModal('profileModal'));
+$('#closeProfileModal').addEventListener('click', () => hideModal('profileModal'));
+
+// ============ ADMIN DASHBOARD ============
+function renderAdminDashboard() {
+  const userOrders = orders;
+  const stats = {
+    total: userOrders.length,
+    declared: userOrders.filter(o => o.status === 'declared').length,
+    transit: userOrders.filter(o => o.status === 'transit').length,
+    received: userOrders.filter(o => o.status === 'received').length,
+    issue: userOrders.filter(o => o.status === 'issue').length,
+    customers: users.filter(u => u.role === 'customer').length
+  };
+
+  $('#adminStats').innerHTML = `
+    <div class="stat-card"><div class="stat-icon blue"><i class="ti ti-truck"></i></div><div class="stat-info"><h3>${stats.total}</h3><p>Tổng đơn hàng</p></div></div>
+    <div class="stat-card"><div class="stat-icon blue"><i class="ti ti-clock"></i></div><div class="stat-info"><h3>${stats.declared}</h3><p>Đã khai báo</p></div></div>
+    <div class="stat-card"><div class="stat-icon orange"><i class="ti ti-truck-delivery"></i></div><div class="stat-info"><h3>${stats.transit}</h3><p>Đang vận chuyển</p></div></div>
+    <div class="stat-card"><div class="stat-icon green"><i class="ti ti-check-circle"></i></div><div class="stat-info"><h3>${stats.received}</h3><p>Đã nhận</p></div></div>
+    <div class="stat-card"><div class="stat-icon red"><i class="ti ti-alert-triangle"></i></div><div class="stat-info"><h3>${stats.issue}</h3><p>Có vấn đề</p></div></div>
+    <div class="stat-card"><div class="stat-icon purple"><i class="ti ti-users"></i></div><div class="stat-info"><h3>${stats.customers}</h3><p>Khách hàng</p></div></div>
+  `;
+
+  renderAdminOrdersTable();
+  initAdminFilters();
+}
+
+function renderAdminOrdersTable() {
+  const search = $('#adminSearch').value.toLowerCase().trim();
+  const statusFilter = $('#adminFilterStatus').value;
+  const dateFrom = $('#adminFilterDateFrom').value;
+  const dateTo = $('#adminFilterDateTo').value;
+
+  let filtered = orders.filter(order => {
+    if (search) {
+      const match = `${order.id} ${order.senderName} ${order.senderPhone} ${order.itemName} ${order.trackingNumber}`.toLowerCase();
+      if (!match.includes(search)) return false;
+    }
+    if (statusFilter && order.status !== statusFilter) return false;
+    if (dateFrom && order.createdAt.split('T')[0] < dateFrom) return false;
+    if (dateTo && order.createdAt.split('T')[0] > dateTo) return false;
+    return true;
+  });
+
+  filtered.sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt));
+
+  const tbody = $('#adminOrdersBody');
+  const emptyState = $('#adminEmptyState');
+  const table = $('#adminOrdersTable');
+
+  if (filtered.length === 0) {
+    tbody.innerHTML = '';
+    table.style.display = 'none';
+    emptyState.style.display = 'block';
+    return;
+  }
+
+  table.style.display = 'table';
+  emptyState.style.display = 'none';
+
+  tbody.innerHTML = filtered.map(order => `
+    <tr data-id="${order.id}">
+      <td><strong>${order.id}</strong></td>
+      <td>${order.senderName}</td>
+      <td>${order.senderPhone}</td>
+      <td>${order.itemName} <span style="color:var(--text-muted);font-weight:400;">(x${order.quantity}, ${order.weight}kg)</span></td>
+      <td>${formatCurrency(order.value)}</td>
+      <td>${CARRIER_LABELS[order.carrier] || order.carrier}<br><small>${order.trackingNumber}</small></td>
+      <td>${formatDate(order.shipDate)}</td>
+      <td><span class="badge ${STATUS_BADGE_CLASS[order.status]}">${STATUS_LABELS[order.status]}</span></td>
+      <td>
+        <div class="action-btns">
+          <button class="action-btn view-order" title="Xem chi tiết"><i class="ti ti-eye"></i></button>
+          <button class="action-btn edit-status" title="Cập nhật trạng thái"><i class="ti ti-edit"></i></button>
+          <button class="action-btn delete delete-order" title="Xóa đơn"><i class="ti ti-trash"></i></button>
+        </div>
+      </td>
+    </tr>
+  `).join('');
+
+  tbody.onclick = e => {
+    const btn = e.target.closest('.action-btn');
+    if (!btn) return;
+    const row = btn.closest('tr');
+    const orderId = row.dataset.id;
+    if (btn.classList.contains('view-order')) openOrderDetail(orderId, true);
+    else if (btn.classList.contains('edit-status')) openStatusModal(orderId);
+    else if (btn.classList.contains('delete-order')) openDeleteModal(orderId);
+  };
+}
+
+function initAdminFilters() {
+  $('#adminSearch').addEventListener('input', debounce(renderAdminOrdersTable, 300));
+  $('#adminFilterStatus').addEventListener('change', renderAdminOrdersTable);
+  $('#adminFilterDateFrom').addEventListener('change', renderAdminOrdersTable);
+  $('#adminFilterDateTo').addEventListener('change', renderAdminOrdersTable);
+  $('#adminClearFilters').addEventListener('click', () => {
+    $('#adminSearch').value = '';
+    $('#adminFilterStatus').value = '';
+    $('#adminFilterDateFrom').value = '';
+    $('#adminFilterDateTo').value = '';
+    renderAdminOrdersTable();
+  });
+  $('#btnExportExcel').addEventListener('click', exportOrdersToExcel);
+  $('#btnManageUsers').addEventListener('click', () => { setActivePage('adminUsers'); renderUsersTable(); });
+  $('#btnManageAnnouncements').addEventListener('click', openAnnouncementModal);
+}
+
+function exportOrdersToExcel() {
+  const search = $('#adminSearch').value.toLowerCase().trim();
+  const statusFilter = $('#adminFilterStatus').value;
+  const dateFrom = $('#adminFilterDateFrom').value;
+  const dateTo = $('#adminFilterDateTo').value;
+
+  let filtered = orders.filter(order => {
+    if (search) {
+      const match = `${order.id} ${order.senderName} ${order.senderPhone} ${order.itemName} ${order.trackingNumber}`.toLowerCase();
+      if (!match.includes(search)) return false;
+    }
+    if (statusFilter && order.status !== statusFilter) return false;
+    if (dateFrom && order.createdAt.split('T')[0] < dateFrom) return false;
+    if (dateTo && order.createdAt.split('T')[0] > dateTo) return false;
+    return true;
+  });
+
+  filtered.sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt));
+
+  const headers = ['Mã đơn','Người gửi','SĐT','Hàng hóa','Số lượng','Khối lượng (kg)','Giá trị (VNĐ)','Đơn vị VC','Mã vận đơn','Ngày gửi','Thanh toán','Trạng thái','Ngày tạo','Ghi chú'];
+  const rows = filtered.map(o => [
+    o.id, o.senderName, o.senderPhone, o.itemName, o.quantity, o.weight, o.value,
+    CARRIER_LABELS[o.carrier] || o.carrier, o.trackingNumber, formatDate(o.shipDate),
+    o.paymentMethod === 'cod' ? 'COD' : o.paymentMethod === 'prepaid' ? 'Đã thanh toán' : 'Người nhận trả',
+    STATUS_LABELS[o.status], formatDateTime(o.createdAt), o.notes
+  ]);
+
+  const csv = [headers, ...rows].map(r => r.map(v => `"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const blob = new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `TranHaShipment_DonHang_${new Date().toISOString().slice(0,10)}.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showAlert('adminStats', 'Đã xuất file Excel thành công', 'success');
+}
+
+// ============ USER MANAGEMENT (ADMIN) ============
+function renderUsersTable() {
+  const search = $('#userSearch').value.toLowerCase().trim();
+  const roleFilter = $('#userFilterRole').value;
+
+  let filtered = users.filter(u => {
+    if (search) {
+      const match = `${u.username} ${u.firstName} ${u.lastName} ${u.email} ${u.phone}`.toLowerCase();
+      if (!match.includes(search)) return false;
+    }
+    if (roleFilter && u.role !== roleFilter) return false;
+    return true;
+  });
+
+  const tbody = $('#usersBody');
+  tbody.innerHTML = filtered.map(u => `
+    <tr data-id="${u.id}">
+      <td><strong>@${u.username || 'N/A'}</strong></td>
+      <td>${u.firstName} ${u.lastName}</td>
+      <td>${u.email}</td>
+      <td>${u.phone}</td>
+      <td><span class="badge ${u.role === 'admin' ? 'badge-admin' : 'badge-customer'}">${u.role === 'admin' ? 'Admin' : 'Khách hàng'}</span></td>
+      <td>${formatDate(u.createdAt)}</td>
+      <td>
+        <div class="action-btns">
+          <button class="action-btn edit-user" title="Chỉnh sửa"><i class="ti ti-edit"></i></button>
+          ${u.id !== currentUser.id ? `<button class="action-btn delete delete-user" title="Xóa"><i class="ti ti-trash"></i></button>` : ''}
+        </div>
+      </td>
+    </tr>
+  `).join('');
+
+  tbody.onclick = e => {
+    const btn = e.target.closest('.action-btn');
+    if (!btn) return;
+    const row = btn.closest('tr');
+    const userId = row.dataset.id;
+    if (btn.classList.contains('edit-user')) openUserModal(userId);
+    else if (btn.classList.contains('delete-user')) confirmDeleteUser(userId);
+  };
+}
+
+function initUserFilters() {
+  $('#userSearch').addEventListener('input', debounce(renderUsersTable, 300));
+  $('#userFilterRole').addEventListener('change', renderUsersTable);
+  $('#userClearFilters').addEventListener('click', () => {
+    $('#userSearch').value = '';
+    $('#userFilterRole').value = '';
+    renderUsersTable();
+  });
+}
+
+function openUserModal(userId = null) {
+  editingUserId = userId;
+  $('#userAlert').innerHTML = '';
+  $('#userForm').reset();
+
+  if (userId) {
+    const user = users.find(u => u.id === userId);
+    if (!user) return;
+    $('#userModalTitle').textContent = 'Chỉnh sửa người dùng';
+    $('#editUserId').value = user.id;
+    $('#userFirstName').value = user.firstName;
+    $('#userLastName').value = user.lastName;
+    $('#userUsername').value = user.username || '';
+    $('#userEmail').value = user.email;
+    $('#userPhone').value = user.phone;
+    $('#userPassword').value = user.password;
+    $('#userPassword').required = false;
+    $('#userRole').value = user.role;
+  } else {
+    $('#userModalTitle').textContent = 'Thêm người dùng';
+    $('#editUserId').value = '';
+    $('#userPassword').required = true;
+  }
+
+  showModal('userModal');
+}
+
+function confirmDeleteUser(userId) {
+  $('#deleteOrderId').value = userId;
+  $('#deleteModal').querySelector('.modal-body p').textContent = 'Bạn có chắc chắn muốn xóa user này? Hành động không thể hoàn tác.';
+  showModal('deleteModal');
+}
+
+$('#saveUserForm').addEventListener('click', () => {
+  const userId = $('#editUserId').value;
+  const firstName = $('#userFirstName').value.trim();
+  const lastName = $('#userLastName').value.trim();
+  const username = $('#userUsername').value.trim().toLowerCase();
+  const email = $('#userEmail').value.trim().toLowerCase();
+  const phone = $('#userPhone').value.trim();
+  const password = $('#userPassword').value;
+  const role = $('#userRole').value;
+
+  if (!validateUsername(username)) return showAlert('userAlert', 'Username không hợp lệ');
+  if (!validateEmail(email)) return showAlert('userAlert', 'Email không hợp lệ');
+  if (!validatePhone(phone)) return showAlert('userAlert', 'SĐT không hợp lệ');
+  if (!password && !userId) return showAlert('userAlert', 'Mật khẩu là bắt buộc');
+
+  const duplicate = users.find(u => (u.email === email || u.username === username) && u.id !== userId);
+  if (duplicate) return showAlert('userAlert', 'Email hoặc Username đã tồn tại');
+
+  if (userId) {
+    const idx = users.findIndex(u => u.id === userId);
+    users[idx] = { ...users[idx], firstName, lastName, username, email, phone, password: password || users[idx].password, role };
+    showAlert('userAlert', 'Cập nhật thành công!', 'success');
+  } else {
+    users.push({
+      id: 'user_' + Date.now(),
+      username, email, password, firstName, lastName, phone, role,
+      createdAt: new Date().toISOString()
+    });
+    showAlert('userAlert', 'Thêm user thành công!', 'success');
+  }
+
+  saveData();
+  setTimeout(() => {
+    hideModal('userModal');
+    renderUsersTable();
+  }, 1500);
+});
+
+$('#confirmDelete').addEventListener('click', () => {
+  const userId = $('#deleteOrderId').value;
+  const isUserDelete = $('#userModal').classList.contains('active') || editingUserId;
+
+  if (isUserDelete || users.some(u => u.id === userId)) {
+    orders = orders.filter(o => o.userId !== userId);
+    users = users.filter(u => u.id !== userId);
+    saveData();
+    hideModal('deleteModal');
+    renderUsersTable();
+    showAlert('userAlert', 'Đã xóa user và các đơn liên quan', 'success');
+  } else {
+    orders = orders.filter(o => o.id !== userId);
+    saveData();
+    hideModal('deleteModal');
+    renderAdminDashboard();
+    showAlert('adminStats', 'Đã xóa đơn hàng', 'success');
+  }
+});
+
+$('#cancelUserForm').addEventListener('click', () => hideModal('userModal'));
+$('#closeUserModal').addEventListener('click', () => hideModal('userModal'));
+$('#btnAddUser').addEventListener('click', () => openUserModal());
+
+// ============ ANNOUNCEMENT MANAGEMENT ============
+function openAnnouncementModal() {
+  $('#announcementContent').value = announcements.map(a => a.content).join('\n');
+  $('#announcementType').value = 'info';
+  $('#announcementAlert').innerHTML = '';
+  showModal('announcementModal');
+}
+
+$('#saveAnnouncement').addEventListener('click', () => {
+  const content = $('#announcementContent').value.trim();
+  const type = $('#announcementType').value;
+
+  if (!content) return showAlert('announcementAlert', 'Nội dung thông báo không được để trống');
+
+  const lines = content.split('\n').filter(l => l.trim());
+  announcements = lines.map((line, idx) => ({
+    id: idx + 1,
+    content: line.trim(),
+    type: type
+  }));
+
+  saveData();
+  renderAnnouncements();
+  localStorage.removeItem(STORAGE_KEYS.HIDE_BANNER);
+
+  showAlert('announcementAlert', 'Đã lưu thông báo!', 'success');
+  setTimeout(() => hideModal('announcementModal'), 1500);
+});
+
+$('#cancelAnnouncement').addEventListener('click', () => hideModal('announcementModal'));
+$('#closeAnnouncementModal').addEventListener('click', () => hideModal('announcementModal'));
+
+// ============ CUSTOMER DASHBOARD ============
+function renderCustomerDashboard() {
+  if (!currentUser || currentUser.role !== 'customer') return;
+
+  const userOrders = orders.filter(o => o.userId === currentUser.id);
+  const stats = {
+    total: userOrders.length,
+    declared: userOrders.filter(o => o.status === 'declared').length,
+    transit: userOrders.filter(o => o.status === 'transit').length,
+    received: userOrders.filter(o => o.status === 'received').length,
+    issue: userOrders.filter(o => o.status === 'issue').length
+  };
+
+  $('#customerStats').innerHTML = `
+    <div class="stat-card"><div class="stat-icon blue"><i class="ti ti-truck"></i></div><div class="stat-info"><h3>${stats.total}</h3><p>Tổng đơn hàng</p></div></div>
+    <div class="stat-card"><div class="stat-icon blue"><i class="ti ti-clock"></i></div><div class="stat-info"><h3>${stats.declared}</h3><p>Đã khai báo</p></div></div>
+    <div class="stat-card"><div class="stat-icon orange"><i class="ti ti-truck-delivery"></i></div><div class="stat-info"><h3>${stats.transit}</h3><p>Đang vận chuyển</p></div></div>
+    <div class="stat-card"><div class="stat-icon green"><i class="ti ti-check-circle"></i></div><div class="stat-info"><h3>${stats.received}</h3><p>Đã nhận</p></div></div>
+    <div class="stat-card"><div class="stat-icon red"><i class="ti ti-alert-triangle"></i></div><div class="stat-info"><h3>${stats.issue}</h3><p>Có vấn đề</p></div></div>
+  `;
+
+  renderCustomerOrdersTable();
+  initCustomerFilters();
+}
+
+function renderCustomerOrdersTable() {
+  if (!currentUser) return;
+
+  const search = $('#customerSearch').value.toLowerCase().trim();
+  const statusFilter = $('#customerFilterStatus').value;
+
+  let filtered = orders.filter(o => o.userId === currentUser.id);
+  filtered = filtered.filter(order => {
+    if (search) {
+      const match = `${order.id} ${order.itemName} ${order.trackingNumber}`.toLowerCase();
+      if (!match.includes(search)) return false;
+    }
+    if (statusFilter && order.status !== statusFilter) return false;
+    return true;
+  });
+
+  filtered.sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt));
+
+  const tbody = $('#customerOrdersBody');
+  const emptyState = $('#customerEmptyState');
+  const table = $('#customerOrdersTable');
+
+  if (filtered.length === 0) {
+    tbody.innerHTML = '';
+    table.style.display = 'none';
+    emptyState.style.display = 'block';
+    return;
+  }
+
+  table.style.display = 'table';
+  emptyState.style.display = 'none';
+
+  tbody.innerHTML = filtered.map(order => `
+    <tr data-id="${order.id}">
+      <td><strong>${order.id}</strong></td>
+      <td>${order.itemName} <span style="color:var(--text-muted);font-weight:400;">(x${order.quantity}, ${order.weight}kg)</span></td>
+      <td>${formatCurrency(order.value)}</td>
+      <td>${CARRIER_LABELS[order.carrier] || order.carrier}<br><small>${order.trackingNumber}</small></td>
+      <td>${formatDate(order.shipDate)}</td>
+      <td><span class="badge ${STATUS_BADGE_CLASS[order.status]}">${STATUS_LABELS[order.status]}</span></td>
+      <td>
+        <div class="action-btns">
+          <button class="action-btn view-order" title="Xem chi tiết"><i class="ti ti-eye"></i></button>
+          ${order.status === 'declared' ? `<button class="action-btn edit-order" title="Chỉnh sửa"><i class="ti ti-edit"></i></button>` : ''}
+        </div>
+      </td>
+    </tr>
+  `).join('');
+
+  tbody.onclick = e => {
+    const btn = e.target.closest('.action-btn');
+    if (!btn) return;
+    const row = btn.closest('tr');
+    const orderId = row.dataset.id;
+    if (btn.classList.contains('view-order')) openOrderDetail(orderId, false);
+    else if (btn.classList.contains('edit-order')) openOrderForm(orderId);
+  };
+}
+
+function initCustomerFilters() {
+  $('#customerSearch').addEventListener('input', debounce(renderCustomerOrdersTable, 300));
+  $('#customerFilterStatus').addEventListener('change', renderCustomerOrdersTable);
+  $('#customerClearFilters').addEventListener('click', () => {
+    $('#customerSearch').value = '';
+    $('#customerFilterStatus').value = '';
+    renderCustomerOrdersTable();
+  });
+}
+
+// ============ ORDER FORM ============
+function openOrderForm(orderId = null) {
+  editingOrderId = orderId;
+  selectedFiles = [];
+  $('#filePreview').innerHTML = '';
+  $('#formAlert').innerHTML = '';
+  $('#orderForm').reset();
+
+  if (orderId) {
+    const order = orders.find(o => o.id === orderId);
+    if (!order) return;
+    $('#orderFormTitle').textContent = 'Chỉnh sửa đơn hàng';
+    $('#orderId').value = order.id;
+    $('#senderName').value = order.senderName;
+    $('#senderPhone').value = order.senderPhone;
+    $('#itemName').value = order.itemName;
+    $('#quantity').value = order.quantity;
+    $('#weight').value = order.weight;
+    $('#value').value = order.value;
+    $('#carrier').value = order.carrier;
+    $('#trackingNumber').value = order.trackingNumber;
+    $('#shipDate').value = order.shipDate || '';
+    $('#paymentMethod').value = order.paymentMethod;
+    $('#notes').value = order.notes || '';
+    if (order.images && order.images.length) {
+      order.images.forEach((img, idx) => addFilePreview(img, idx, true));
+    }
+  } else {
+    $('#orderFormTitle').textContent = 'Khai báo đơn hàng mới';
+    $('#orderId').value = '';
+    $('#senderName').value = `${currentUser.firstName} ${currentUser.lastName}`;
+    $('#senderPhone').value = currentUser.phone;
+    $('#shipDate').value = new Date().toISOString().split('T')[0];
+  }
+
+  showModal('orderFormModal');
+}
+
+function initOrderForm() {
+  const uploadZone = $('#fileUpload');
+  const fileInput = $('#imagesInput');
+
+  uploadZone.addEventListener('click', () => fileInput.click());
+  uploadZone.addEventListener('dragover', e => { e.preventDefault(); uploadZone.classList.add('drag-over'); });
+  uploadZone.addEventListener('dragleave', () => uploadZone.classList.remove('drag-over'));
+  uploadZone.addEventListener('drop', e => {
+    e.preventDefault();
+    uploadZone.classList.remove('drag-over');
+    handleFiles(e.dataTransfer.files);
+  });
+  fileInput.addEventListener('change', e => handleFiles(e.target.files));
+
+  $('#orderForm').addEventListener('submit', e => {
+    e.preventDefault();
+    submitOrderForm();
+  });
+
+  // Nút "Lưu đơn hàng" nằm ngoài <form> nên phải gắn sự kiện click trực tiếp
+  $('#submitOrderForm').addEventListener('click', submitOrderForm);
+
+  $('#cancelOrderForm').addEventListener('click', () => hideModal('orderFormModal'));
+  $('#closeOrderFormModal').addEventListener('click', () => hideModal('orderFormModal'));
+}
+
+function handleFiles(files) {
+  const validFiles = Array.from(files).filter(f => f.type.startsWith('image/'));
+  if (validFiles.length === 0) return;
+  if (selectedFiles.length + validFiles.length > 5) {
+    showAlert('formAlert', 'Tối đa 5 ảnh cho mỗi đơn hàng');
+    return;
+  }
+  validFiles.forEach((file, idx) => {
+    const reader = new FileReader();
+    reader.onload = e => {
+      selectedFiles.push({ file, dataUrl: e.target.result, name: file.name });
+      addFilePreview(e.target.result, selectedFiles.length - 1);
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function addFilePreview(dataUrl, index, isExisting = false) {
+  const preview = $('#filePreview');
+  const item = document.createElement('div');
+  item.className = 'file-preview-item';
+  item.dataset.index = index;
+  item.innerHTML = `
+    <img src="${dataUrl}" alt="Ảnh ${index + 1}">
+    <button type="button" class="remove" data-index="${index}"><i class="ti ti-x"></i></button>
+  `;
+  preview.appendChild(item);
+  item.querySelector('.remove').addEventListener('click', e => {
+    e.stopPropagation();
+    selectedFiles.splice(index, 1);
+    $('#filePreview').innerHTML = '';
+    selectedFiles.forEach((_, i) => addFilePreview(selectedFiles[i].dataUrl, i));
+  });
+}
+
+function submitOrderForm() {
+  const formData = new FormData($('#orderForm'));
+  const orderId = formData.get('orderId');
+  const trackingNumber = formData.get('trackingNumber').trim().toUpperCase();
+
+  if (!validatePhone(formData.get('senderPhone'))) return showAlert('formAlert', 'Số điện thoại không hợp lệ');
+  if (!trackingNumber) return showAlert('formAlert', 'Mã vận đơn không được để trống');
+  if (formData.get('value') < 0) return showAlert('formAlert', 'Giá trị hàng không hợp lệ');
+
+  const duplicate = orders.find(o => o.trackingNumber === trackingNumber && o.id !== orderId);
+  if (duplicate) return showAlert('formAlert', `Mã vận đơn "${trackingNumber}" đã tồn tại (Đơn: ${duplicate.id})`);
+
+  const orderData = {
+    id: orderId || generateOrderId(),
+    userId: currentUser.id,
+    senderName: formData.get('senderName').trim(),
+    senderPhone: formData.get('senderPhone').trim(),
+    itemName: formData.get('itemName').trim(),
+    quantity: parseInt(formData.get('quantity')),
+    weight: parseFloat(formData.get('weight')),
+    value: parseInt(formData.get('value')),
+    carrier: formData.get('carrier'),
+    trackingNumber: trackingNumber,
+    shipDate: formData.get('shipDate') || null,
+    paymentMethod: formData.get('paymentMethod'),
+    notes: formData.get('notes').trim(),
+    images: selectedFiles.map(f => f.dataUrl),
+    status: orderId ? orders.find(o => o.id === orderId).status : 'declared',
+    statusHistory: orderId ? orders.find(o => o.id === orderId).statusHistory : [{ status: 'declared', at: new Date().toISOString() }],
+    createdAt: orderId ? orders.find(o => o.id === orderId).createdAt : new Date().toISOString(),
+    updatedAt: new Date().toISOString()
+  };
+
+  if (orderId) {
+    const idx = orders.findIndex(o => o.id === orderId);
+    orders[idx] = orderData;
+    showAlert('formAlert', 'Cập nhật đơn hàng thành công!', 'success');
+  } else {
+    orders.unshift(orderData);
+    showAlert('formAlert', 'Tạo đơn hàng thành công!', 'success');
+  }
+
+  saveData();
+  setTimeout(() => {
+    hideModal('orderFormModal');
+    if (currentUser.role === 'admin') renderAdminDashboard();
+    else renderCustomerDashboard();
+  }, 1000);
+}
+
+// ============ ORDER DETAIL MODAL ============
+function openOrderDetail(orderId, isAdmin = false) {
+  const order = orders.find(o => o.id === orderId);
+  if (!order) return;
+
+  $('#detailModalTitle').textContent = isAdmin ? `Đơn hàng: ${order.id}` : `Chi tiết đơn hàng`;
+
+  const statusSteps = ['declared', 'transit', 'received'];
+  const currentStepIndex = statusSteps.indexOf(order.status);
+  const hasIssue = order.status === 'issue';
+
+  $('#detailModalBody').innerHTML = `
+    <div class="detail-grid">
+      <div class="detail-item"><div class="detail-label">Mã đơn</div><div class="detail-value"><strong>${order.id}</strong></div></div>
+      <div class="detail-item"><div class="detail-label">Người gửi</div><div class="detail-value">${order.senderName}</div></div>
+      <div class="detail-item"><div class="detail-label">SĐT người gửi</div><div class="detail-value">${order.senderPhone}</div></div>
+      <div class="detail-item"><div class="detail-label">Hàng hóa</div><div class="detail-value">${order.itemName}</div></div>
+      <div class="detail-item"><div class="detail-label">Số lượng / Khối lượng</div><div class="detail-value">${order.quantity} cái / ${order.weight} kg</div></div>
+      <div class="detail-item"><div class="detail-label">Giá trị hàng</div><div class="detail-value">${formatCurrency(order.value)}</div></div>
+      <div class="detail-item"><div class="detail-label">Đơn vị vận chuyển</div><div class="detail-value">${CARRIER_LABELS[order.carrier] || order.carrier}</div></div>
+      <div class="detail-item"><div class="detail-label">Mã vận đơn</div><div class="detail-value"><strong>${order.trackingNumber}</strong></div></div>
+      <div class="detail-item"><div class="detail-label">Ngày gửi dự kiến</div><div class="detail-value">${formatDate(order.shipDate)}</div></div>
+      <div class="detail-item"><div class="detail-label">Thanh toán</div><div class="detail-value">${order.paymentMethod === 'cod' ? 'COD (Thu hộ)' : order.paymentMethod === 'prepaid' ? 'Đã thanh toán' : 'Người nhận trả'}</div></div>
+      <div class="detail-item"><div class="detail-label">Trạng thái hiện tại</div><div class="detail-value"><span class="badge ${STATUS_BADGE_CLASS[order.status]}">${STATUS_LABELS[order.status]}</span></div></div>
+      <div class="detail-item"><div class="detail-label">Ngày tạo</div><div class="detail-value">${formatDateTime(order.createdAt)}</div></div>
+      <div class="detail-item"><div class="detail-label">Cập nhật lần cuối</div><div class="detail-value">${formatDateTime(order.updatedAt)}</div></div>
+    </div>
+    ${order.notes ? `<div style="margin-top:1rem;"><div class="detail-label">Ghi chú</div><div class="detail-value text-muted">${order.notes}</div></div>` : ''}
+    <div style="margin-top:1.5rem;">
+      <div class="detail-label">Lịch sử trạng thái</div>
+      <div class="status-timeline">
+        ${statusSteps.map((step, idx) => `
+          <div class="timeline-item ${idx < currentStepIndex ? 'completed' : idx === currentStepIndex && !hasIssue ? 'active' : ''} ${hasIssue && idx === statusSteps.length-1 ? 'issue' : ''}">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-title">${STATUS_LABELS[step]}</div>
+              <div class="timeline-time">${order.statusHistory.find(h => h.status === step) ? formatDateTime(order.statusHistory.find(h => h.status === step).at) : 'Chưa cập nhật'}</div>
+            </div>
+          </div>
+        `).join('')}
+        ${hasIssue ? `
+          <div class="timeline-item issue">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-title">${STATUS_LABELS.issue}</div>
+              <div class="timeline-time">${order.statusHistory.find(h => h.status === 'issue') ? formatDateTime(order.statusHistory.find(h => h.status === 'issue').at) : ''}</div>
+              <div class="timeline-desc" style="color:var(--danger);">Đơn hàng có vấn đề: thiếu, hỏng hoặc sai hàng</div>
+            </div>
+          </div>
+        ` : ''}
+      </div>
+    </div>
+    ${order.images && order.images.length ? `
+      <div style="margin-top:1.5rem;">
+        <div class="detail-label">Ảnh đính kèm</div>
+        <div class="file-preview" style="margin-top:0.5rem;">
+          ${order.images.map(img => `<div class="file-preview-item"><img src="${img}" alt="Ảnh"></div>`).join('')}
+        </div>
+      </div>
+    ` : ''}
+  `;
+
+  showModal('orderDetailModal');
+}
+
+$('#closeDetailModal').addEventListener('click', () => hideModal('orderDetailModal'));
+$('#closeDetailModalBtn').addEventListener('click', () => hideModal('orderDetailModal'));
+
+// ============ STATUS UPDATE MODAL (ADMIN) ============
+function openStatusModal(orderId) {
+  const order = orders.find(o => o.id === orderId);
+  if (!order) return;
+  $('#statusOrderId').value = orderId;
+  $('#newStatus').value = order.status;
+  $('#adminNote').value = '';
+  $('#statusAlert').innerHTML = '';
+  showModal('statusModal');
+}
+
+$('#confirmStatusUpdate').addEventListener('click', () => {
+  const orderId = $('#statusOrderId').value;
+  const newStatus = $('#newStatus').value;
+  const note = $('#adminNote').value.trim();
+  const order = orders.find(o => o.id === orderId);
+  if (!order) return;
+  if (order.status === newStatus) { hideModal('statusModal'); return; }
+  order.status = newStatus;
+  order.statusHistory.push({ status: newStatus, at: new Date().toISOString(), note });
+  order.updatedAt = new Date().toISOString();
+  saveData();
+  hideModal('statusModal');
+  renderAdminDashboard();
+  renderCustomerDashboard();
+  showAlert('adminStats', `Đã cập nhật trạng thái: ${STATUS_LABELS[newStatus]}`, 'success');
+  showAlert('customerStats', `Đơn hàng ${orderId} đã chuyển sang: ${STATUS_LABELS[newStatus]}`, 'info');
+  console.log(`[NOTIFICATION] Gửi thông báo cho khách ${order.senderPhone}: Đơn ${order.id} chuyển sang ${STATUS_LABELS[newStatus]}`);
+});
+
+$('#cancelStatusUpdate').addEventListener('click', () => hideModal('statusModal'));
+$('#closeStatusModal').addEventListener('click', () => hideModal('statusModal'));
+
+// ============ DELETE MODAL ============
+function openDeleteModal(orderId) {
+  $('#deleteOrderId').value = orderId;
+  $('#deleteModal').querySelector('.modal-body p').textContent = 'Bạn có chắc chắn muốn xóa đơn hàng này? Hành động không thể hoàn tác.';
+  showModal('deleteModal');
+}
+
+$('#cancelDelete').addEventListener('click', () => hideModal('deleteModal'));
+$('#closeDeleteModal').addEventListener('click', () => hideModal('deleteModal'));
+
+// ============ CREATE ORDER BUTTON ============
+$('#btnCreateOrder').addEventListener('click', () => openOrderForm());
+
+// ============ CLOSE MODALS ON OVERLAY CLICK ============
+$$('.modal-overlay').forEach(overlay => {
+  overlay.addEventListener('click', e => {
+    if (e.target === overlay) hideModal(overlay.id);
+  });
+});
+
+// ============ INIT ============
+function init() {
+  loadData();
+  seedDemoData();
+  initAuth();
+  initOrderForm();
+  initUserFilters();
+  updateHeader();
+  renderAnnouncements();
+  syncAcrossTabs();
+
+  if (currentUser) {
+    if (currentUser.role === 'admin') { setActivePage('adminDashboard'); renderAdminDashboard(); }
+    else { setActivePage('customerDashboard'); renderCustomerDashboard(); }
+  }
+
+  // Khi quay lại tab này (vd từ tab khác), nạp lại dữ liệu mới nhất
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState !== 'visible' || !currentUser) return;
+    loadData();
+    renderAnnouncements();
+    if (currentUser.role === 'admin') {
+      renderAdminDashboard();
+      if ($('#adminUsers').classList.contains('active')) renderUsersTable();
+    } else {
+      renderCustomerDashboard();
+    }
+  });
+}
+
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
