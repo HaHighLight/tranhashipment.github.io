@@ -1385,7 +1385,7 @@ async function saveAnnouncement() {
   if (!content) return showAlert('announcementAlert', 'Nội dung không được để trống');
   showLoading(true);
   try {
-    await sb('announcements', { method: 'DELETE', query: '?id=gte.0', prefer: 'return=minimal' });
+    await sb('announcements', { method: 'DELETE', query: '?id=is.not.null', prefer: 'return=minimal' });
     const lines = content.split('\n').map(l => l.trim()).filter(Boolean);
     for (const line of lines) {
       await sb('announcements', { method: 'POST', prefer: 'return=minimal', body: { content: line, type } });
